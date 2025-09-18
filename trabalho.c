@@ -1,10 +1,10 @@
 #include<stdio.h>
 #define MAX_CONTAS 10
 
-int cadastrar_conta(int qnt_contas,char nomecad[][30], int numeroconta[10], float saldo[10])
+int cadastrar_conta( int qnt_contas,char nomecad[][30], int numeroconta[10], float saldo[10])
 {
     int numconta, i;
-    if(qnt_contas<MAX_CONTAS)
+    if (qnt_contas < MAX_CONTAS)
     {
         printf("Digite seu nome:");
         scanf(" %[^\n]s", nomecad[qnt_contas]);
@@ -12,7 +12,7 @@ int cadastrar_conta(int qnt_contas,char nomecad[][30], int numeroconta[10], floa
         printf("Digite o numero da conta:\n");
         scanf("%d", &numconta);
 
-        for(i=0; i<qnt_contas; i++)
+        for(i = 0; i < qnt_contas; i++)
         {
             if(numconta==numeroconta[i])
             {
@@ -25,13 +25,13 @@ int cadastrar_conta(int qnt_contas,char nomecad[][30], int numeroconta[10], floa
         scanf("%f", &saldo[qnt_contas]);
 
         return qnt_contas+1;
-    }else
+    } else
     {
         printf("limite de contas atingido!");
         return -1;
     }
 }
-int deposito_conta(int qnt_contas,int codigo[10],float saldo[10])
+int deposito_conta( int qnt_contas, int codigo[10], float saldo[10])
 {
     int i, cod;
     float valor;
@@ -39,8 +39,8 @@ int deposito_conta(int qnt_contas,int codigo[10],float saldo[10])
     printf("Digite o codigo da conta:");
     scanf("%d", &cod);
 
-    for(i=0; i<qnt_contas; i++){
-    if(cod==codigo[i])
+    for (i = 0; i < qnt_contas; i++){
+    if (cod == codigo[i])
     {
         printf("Digite o valor a ser depositado:");
         scanf("%f", &valor);
@@ -84,7 +84,7 @@ float efetuar_saque(int qnt_contas, int codigo[],float saldo[])
 
         }else
         {
-            printf("Conta não encontrada!\n");
+            printf("Conta nï¿½o encontrada!\n");
             return 0;
         }
     }
